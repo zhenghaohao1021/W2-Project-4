@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 04: Pet Haven</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 20px;
+        }
+        .pet-card {
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .pet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .pet-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .filter-btn {
+            margin: 5px;
+            min-width: 80px;
+        }
+        .filter-btn.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .badge-category {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .alert.alert-info.mb-4{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-section text-center">
+        <div class="container">
+            <h1>Pet Haven</h1>
+            <p class="lead mb-0">Find your perfect furry companion!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert alert-info mb-4">
+            <strong>How it works:</strong> Click the filter buttons below to show animals by category.
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="text-center mb-4">
+            <h5 class="mb-3">Filter by Category:</h5>
+            <input type="button" class="btn btn-outline-primary filter-btn select all" name="all" value="All">
+            <input type="button" class="btn btn-outline-success filter-btn select cat" name="cat" value="Cats">
+            <input type="button" class="btn btn-outline-warning filter-btn select dog" name="dog" value="Dogs">
+            <input type="button" class="btn btn-outline-info filter-btn select bunny" name="bunny" value="Bunnies">
+        </div>
+
+        <!-- Pet Counter (updated by JavaScript) -->
+        <div class="text-center mb-4">
+            <span id="petCounter" class="badge badge-secondary p-2">Showing all pets</span>
+        </div>
+
+        <!-- Pet Cards Grid -->
+        <div class="row" id="petGrid">
+            <!-- Cat 1 -->
+            <div class="col-md-4 col-sm-6 item cat">
+                <div class="card pet-card">
+                    <span class="badge badge-success badge-category">Cat</span>
+                    <img src="tabby-cat.jpg" class="card-img-top" alt="Whiskers">
+                    <div class="card-body">
+                        <h5 class="card-title">Whiskers</h5>
+                        <p class="card-text">A playful 2-year-old tabby who loves to chase toys and cuddle.</p>
+                        <span class="badge badge-light">Age: 2 years</span>
+                        <span class="badge badge-light">Gender: Female</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cat 2 -->
+            <div class="col-md-4 col-sm-6 item cat">
+                <div class="card pet-card">
+                    <span class="badge badge-success badge-category">Cat</span>
+                    <img src="black-cat.jpg" class="card-img-top" alt="Shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Shadow</h5>
+                        <p class="card-text">A mysterious black cat who enjoys quiet afternoons by the window.</p>
+                        <span class="badge badge-light">Age: 4 years</span>
+                        <span class="badge badge-light">Gender: Male</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dog 1 -->
+            <div class="col-md-4 col-sm-6 item dog">
+                <div class="card pet-card">
+                    <span class="badge badge-warning badge-category">Dog</span>
+                    <img src="https://placedog.net/400/300?id=1" class="card-img-top" alt="Max">
+                    <div class="card-body">
+                        <h5 class="card-title">Max</h5>
+                        <p class="card-text">An energetic golden retriever who loves fetch and swimming.</p>
+                        <span class="badge badge-light">Age: 3 years</span>
+                        <span class="badge badge-light">Gender: Male</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dog 2 -->
+            <div class="col-md-4 col-sm-6 item dog">
+                <div class="card pet-card">
+                    <span class="badge badge-warning badge-category">Dog</span>
+                    <img src="https://placedog.net/400/300?id=2" class="card-img-top" alt="Bella">
+                    <div class="card-body">
+                        <h5 class="card-title">Bella</h5>
+                        <p class="card-text">A gentle beagle who's great with kids and other pets.</p>
+                        <span class="badge badge-light">Age: 5 years</span>
+                        <span class="badge badge-light">Gender: Female</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bunny 1 -->
+            <div class="col-md-4 col-sm-6 item bunny">
+                <div class="card pet-card">
+                    <span class="badge badge-info badge-category">Bunny</span>
+                    <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=300&fit=crop" class="card-img-top" alt="Cottontail">
+                    <div class="card-body">
+                        <h5 class="card-title">Cottontail</h5>
+                        <p class="card-text">A fluffy white bunny who loves fresh vegetables and gentle pets.</p>
+                        <span class="badge badge-light">Age: 1 year</span>
+                        <span class="badge badge-light">Gender: Female</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bunny 2 -->
+            <div class="col-md-4 col-sm-6 item bunny">
+                <div class="card pet-card">
+                    <span class="badge badge-info badge-category">Bunny</span>
+                    <img src="https://images.unsplash.com/photo-1535241749838-299277b6305f?w=400&h=300&fit=crop" class="card-img-top" alt="Hopper">
+                    <div class="card-body">
+                        <h5 class="card-title">Hopper</h5>
+                        <p class="card-text">An adventurous brown bunny who enjoys exploring new spaces.</p>
+                        <span class="badge badge-light">Age: 2 years</span>
+                        <span class="badge badge-light">Gender: Male</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="text-center mt-4 mb-5">
+            <p class="text-muted">
+                <small>Pet Haven Demo - Built with Bootstrap 4.6.2 and vanilla JavaScript</small>
+            </p>
+        </div>
+    </div>
+
+    <!-- Link JavaScript file -->
+    <script src="script.js"></script>
+
+    <!-- Bootstrap JS dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
